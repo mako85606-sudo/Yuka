@@ -20,7 +20,7 @@ import {
 } from "@/lib/analysis/result-view";
 import { cn } from "@/lib/cn";
 import type { Extraction } from "@/lib/extraction/schema";
-import { formatEuros, formatShortDate } from "@/lib/format";
+import { formatShortDate } from "@/lib/format";
 import { offsets, reducedFade, transitions } from "@/lib/motion";
 import { buildNegotiation } from "@/lib/negotiation";
 import { fr } from "@/lib/typography";
