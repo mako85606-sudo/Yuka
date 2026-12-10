@@ -5,9 +5,15 @@ cd /d "%~dp0"
 
 echo.
 echo [1/3] Recuperation des nouveautes...
-git pull
+rem npm install et npm run dev retouchent ces deux fichiers tout seuls : sans ce retour
+rem a la version de GitHub, git pull refuse de mettre le code a jour.
+git checkout -- package-lock.json AGENTS.md 2>nul
+git pull --ff-only
 if errorlevel 1 (
-  echo   Mise a jour impossible pour l instant : on lance la version deja presente.
+  echo.
+  echo   ATTENTION : la mise a jour a echoue. Le site qui va se lancer est une ANCIENNE version.
+  echo   Envoie une capture de cette fenetre a Claude, puis appuie sur une touche pour continuer.
+  pause
 )
 
 echo.

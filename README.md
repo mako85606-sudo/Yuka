@@ -21,9 +21,21 @@ Puis ouvre :
 - <http://localhost:3000/dev/design> : la planche de style ;
 - <http://localhost:3000/admin> : le tableau de bord (il faut `ADMIN_PASSWORD` et `DATABASE_URL`).
 
-Sans rien installer : sur la page du dépôt GitHub, « Code » → onglet « Codespaces » → « Create codespace » (sur la branche de travail). `.devcontainer/devcontainer.json` installe tout et lance `npm run dev` à chaque ouverture, après un `git pull` ; le site s'ouvre dans un nouvel onglet. Le relais de Codespaces réécrit l'en-tête `Origin` en `http://localhost:3000` et met l'adresse publique dans `x-forwarded-host` : en développement, ces adresses sont autorisées par `next.config.ts` (`allowedDevOrigins`, Server Actions) et par le contrôle d'origine des routes (`src/lib/forwarded-hosts.ts`). Pour analyser un devis dans le codespace, il faut la clé du modèle : sur GitHub, « Settings » → « Codespaces » → « Codespaces secrets » → « New secret », nom `ANTHROPIC_API_KEY`, accès au dépôt `Yuka` ; puis redémarrer le codespace (la clé est lue au démarrage). Les comptes GitHub personnels ont un quota mensuel gratuit (120 heures de calcul et 15 Go de stockage pour l'offre gratuite, d'après la documentation de GitHub).
+Sans rien installer : sur la page du dépôt GitHub, « Code » → onglet « Codespaces » → « Create codespace » (sur la branche `main`). `.devcontainer/devcontainer.json` installe tout et lance `npm run dev` à chaque ouverture, après un `git pull` ; le site s'ouvre dans un nouvel onglet. Le relais de Codespaces réécrit l'en-tête `Origin` en `http://localhost:3000` et met l'adresse publique dans `x-forwarded-host` : en développement, ces adresses sont autorisées par `next.config.ts` (`allowedDevOrigins`, Server Actions) et par le contrôle d'origine des routes (`src/lib/forwarded-hosts.ts`). Pour analyser un devis dans le codespace, il faut la clé du modèle : sur GitHub, « Settings » → « Codespaces » → « Codespaces secrets » → « New secret », nom `ANTHROPIC_API_KEY`, accès au dépôt `Yuka` ; puis redémarrer le codespace (la clé est lue au démarrage). Les comptes GitHub personnels ont un quota mensuel gratuit (120 heures de calcul et 15 Go de stockage pour l'offre gratuite, d'après la documentation de GitHub).
 
-Sous Windows, une fois le dépôt cloné avec Git (`git clone -b claude/loupe-devis-analyzer-mvp-xy60ma https://github.com/mako85606-sudo/Yuka.git Loupe`), un double-clic sur `lancer-loupe.bat` récupère les nouveautés (`git pull`), installe ce qui manque et lance le site en ouvrant le navigateur.
+Sous Windows, une fois le dépôt cloné avec Git (`git clone https://github.com/mako85606-sudo/Yuka.git Loupe`), un double-clic sur `lancer-loupe.bat` récupère les nouveautés (`git pull`), installe ce qui manque et lance le site en ouvrant le navigateur. Si la mise à jour échoue, la fenêtre l'écrit en « ATTENTION » et attend avant de lancer l'ancienne version.
+
+**Le site affiche une ancienne version ?** C'est que `git pull` a échoué (le lanceur et le codespace l'écrivent en « ATTENTION »). Arrête le site (Ctrl+C), puis, dans le terminal du dossier du projet :
+
+```bash
+git stash          # met de côté les fichiers modifiés tout seuls (package-lock.json, AGENTS.md…)
+git checkout main  # la branche principale, celle qui est mise en ligne
+git pull
+npm install
+npm run dev
+```
+
+`.env.local` (ta clé) n'est pas touché : il n'est pas suivi par Git.
 
 Pour essayer sur ton téléphone, lance `npm run build` puis `npm start` et ouvre l'adresse « Network » affichée, sur le même Wi-Fi. Un build de production reste fermé sans base ni secret (sécurité) : pour un essai local sans base, ajoute `ALLOW_MEMORY_QUOTA=true` dans `.env.local` (jamais sur un site en ligne).
 
